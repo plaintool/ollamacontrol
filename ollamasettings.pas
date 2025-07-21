@@ -1,0 +1,164 @@
+//-----------------------------------------------------------------------------------
+//  OllamaControl © 2026 by Alexander Tverskoy
+//  Licensed under the MIT License
+//  You may obtain a copy of the License at https://opensource.org/licenses/MIT
+//-----------------------------------------------------------------------------------
+
+unit OllamaSettings;
+
+{$mode ObjFPC}{$H+}
+{$codepage utf8}
+
+interface
+
+uses
+  Forms,
+  Classes,
+  SysUtils,
+  fpjson,
+  jsonparser,
+  OllamaManager;
+
+// Saves BaseURL, ConnectionTimeout, RequestTimeout and PullTimeout of the
+// OllamaManager component found on the given form to a JSON settings file.
+// Returns False if the component is missing or the file cannot be written.
+function SaveOllamaSettings(Form: TForm): boolean;
+
+// Loads the same properties from the JSON settings file into the OllamaManager
+// component of the given form. FirstRun is True when the file does not exist
+// yet, in which case the component keeps its constructor defaults.
+function LoadOllamaSettings(Form: TForm; out FirstRun: boolean): boolean;
+
+implementation
+
+const
+  OLLAMA_SETTINGS_FILE = 'ollama_settings.json';
+  OLLAMA_COMPONENT_NAME = 'OllamaManager';
+
+// Returns the full path to the settings file, creating its directory if needed
+function GetSettingsFileName: string;
+var
+  Dir: string;
+begin
+  Dir := GetAppConfigDir(False);
+  if Dir <> '' then
+    ForceDirectories(Dir);
+  Result := IncludeTrailingPathDelimiter(Dir) + OLLAMA_SETTINGS_FILE;
+end;
+
+// Looks up the TOllamaManager component by name inside the given form
+function GetManager(Form: TForm): TCustomOllamaManager;
+begin
+  Result := nil;
+  if not Assigned(Form) then
+    Exit;
+  Result := Form.FindComponent(OLLAMA_COMPONENT_NAME) as TCustomOllamaManager;
+end;
+
+function SaveOllamaSettings(Form: TForm): boolean;
+var
+  Mgr: TCustomOllamaManager;
+  JSONObj: TJSONObject;
+  FileName: string;
+begin
+  Result := False;
+  Mgr := GetManager(Form);
+  if not Assigned(Mgr) then
+    Exit;
+
+  FileName := GetSettingsFileName;
+  JSONObj := TJSONObject.Create;
+  try
+    JSONObj.Add('BaseURL', Mgr.BaseURL);
+    JSONObj.Add('ConnectionTimeout', Mgr.ConnectionTimeout);
+    JSONObj.Add('RequestTimeout', Mgr.RequestTimeout);
+    JSONObj.Add('PullTimeout', Mgr.PullTimeout);
+    JSONObj.Add('Active', Mgr.Active);
+
+    try
+      with TStringList.Create do
+      try
+        Text := JSONObj.FormatJSON;
+        SaveToFile(FileName);
+      finally
+        Free;
+      end;
+      Result := True;
+    except
+      // Ignore write errors: settings are optional
+      Result := False;
+    end;
+  finally
+    JSONObj.Free;
+  end;
+end;
+
+function LoadOllamaSettings(Form: TForm; out FirstRun: boolean): boolean;
+var
+  Mgr: TCustomOllamaManager;
+  JSONData: TJSONData;
+  JSONObj: TJSONObject;
+  FileName: string;
+  FileStream: TFileStream;
+  FileContent: string;
+begin
+  Result := False;
+  FirstRun := False;
+
+  Mgr := GetManager(Form);
+  if not Assigned(Mgr) then
+    Exit;
+
+  try
+    FileName := GetSettingsFileName;
+    if not FileExists(FileName) then
+    begin
+      // No file: keep the constructor defaults of the component
+      FirstRun := True;
+      Result := True;
+      Exit;
+    end;
+
+    FileContent := '';
+    FileStream := TFileStream.Create(FileName, fmOpenRead);
+    try
+      SetLength(FileContent, FileStream.Size);
+      if FileStream.Size > 0 then
+        FileStream.Read(Pointer(FileContent)^, FileStream.Size);
+    finally
+      FileStream.Free;
+    end;
+
+    JSONData := GetJSON(FileContent);
+    try
+      if JSONData.JSONType <> jtObject then
+        Exit;
+      JSONObj := TJSONObject(JSONData);
+
+      if JSONObj.FindPath('BaseURL') <> nil then
+        Mgr.BaseURL := JSONObj.FindPath('BaseURL').AsString;
+
+      if JSONObj.FindPath('ConnectionTimeout') <> nil then
+        Mgr.ConnectionTimeout := JSONObj.FindPath('ConnectionTimeout').AsInteger;
+
+      if JSONObj.FindPath('RequestTimeout') <> nil then
+        Mgr.RequestTimeout := JSONObj.FindPath('RequestTimeout').AsInteger;
+
+      if JSONObj.FindPath('PullTimeout') <> nil then
+        Mgr.PullTimeout := JSONObj.FindPath('PullTimeout').AsInteger;
+
+      // Active is restored last so the final state matches what the user left
+      if JSONObj.FindPath('Active') <> nil then
+        Mgr.Active := JSONObj.FindPath('Active').AsBoolean;
+    finally
+      JSONData.Free;
+    end;
+
+    Result := True;
+  except
+    // Any read or parse error leaves the component at its current values
+    Result := False;
+  end;
+end;
+
+end.

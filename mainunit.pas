@@ -1,0 +1,110 @@
+//-----------------------------------------------------------------------------------
+//  OllamaControl © 2026 by Alexander Tverskoy
+//  Licensed under the MIT License
+//  You may obtain a copy of the License at https://opensource.org/licenses/MIT
+//-----------------------------------------------------------------------------------
+
+unit MainUnit;
+
+{$mode objfpc}{$H+}
+
+interface
+
+uses
+  Classes, SysUtils, Forms, Controls, Graphics, Dialogs, Menus, ExtCtrls,
+  ActnList, LCLIntf, OllamaManager;
+
+type
+
+  { TFormOllamaControl }
+
+  TFormOllamaControl = class(TForm)
+    AExit: TAction;
+    ActionList: TActionList;
+    MenuExit: TMenuItem;
+    OllamaManager: TOllamaManager;
+    PopupTray: TPopupMenu;
+    TrayIcon: TTrayIcon;
+    procedure AExitExecute(Sender: TObject);
+    procedure FormCreate(Sender: TObject);
+    procedure FormDestroy(Sender: TObject);
+    procedure OllamaManagerConnected(Sender: TObject);
+    procedure OllamaManagerConnecting(Sender: TObject);
+    procedure OllamaManagerError(Sender: TObject; Kind: TOllamaErrorKind; const ModelName: string; const ErrorMsg: string);
+    procedure TrayIconMouseUp(Sender: TObject; Button: TMouseButton; Shift: TShiftState; X, Y: integer);
+  private
+
+  public
+
+  end;
+
+var
+  FormOllamaControl: TFormOllamaControl;
+
+implementation
+
+{$R *.lfm}
+
+uses
+  OllamaSettings, OSUtils;
+
+  { TFormOllamaControl }
+
+procedure TFormOllamaControl.FormCreate(Sender: TObject);
+var
+  FirstRun: boolean;
+begin
+  // Restore BaseURL, timeouts and the last connection state; on first run
+  // the component keeps its constructor defaults and FirstRun is set to True
+  LoadOllamaSettings(Self, FirstRun);
+
+  // Normalize install path
+  TOS.RegAutoStart(True, 'OllamaControl', '');
+end;
+
+procedure TFormOllamaControl.FormDestroy(Sender: TObject);
+begin
+  SaveOllamaSettings(Self);
+end;
+
+procedure TFormOllamaControl.AExitExecute(Sender: TObject);
+begin
+  Application.Terminate;
+end;
+
+procedure TFormOllamaControl.OllamaManagerConnected(Sender: TObject);
+begin
+  TrayIcon.Hint := 'Connected';
+end;
+
+procedure TFormOllamaControl.OllamaManagerConnecting(Sender: TObject);
+begin
+  TrayIcon.Hint := 'Connecting...';
+end;
+
+procedure TFormOllamaControl.OllamaManagerError(Sender: TObject; Kind: TOllamaErrorKind; const ModelName: string; const ErrorMsg: string);
+begin
+  case Kind of
+    oekConnection: TrayIcon.BalloonHint := 'Ollama: connection failed - ' + ErrorMsg;
+    oekNotFound: TrayIcon.BalloonHint := 'Model not found: ' + ModelName;
+    else
+      TrayIcon.BalloonHint := ErrorMsg;
+  end;
+  TrayIcon.Hint := TrayIcon.BalloonHint;
+  TrayIcon.ShowBalloonHint;
+end;
+
+procedure TFormOllamaControl.TrayIconMouseUp(Sender: TObject; Button: TMouseButton; Shift: TShiftState; X, Y: integer);
+begin
+  // Single entry point for both left and right clicks on the tray icon.
+  // Showing the menu manually is safe because TrayIcon.PopupMenu is nil,
+  // so LCL does not pop it up on its own in addition. SetForegroundWindow
+  // is the standard trick that makes the menu dismiss on an outside click.
+  if Button in [mbLeft, mbRight] then
+  begin
+    SetForegroundWindow(Handle);
+    PopupTray.PopUp;
+  end;
+end;
+
+end.
