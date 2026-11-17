@@ -31,11 +31,12 @@ type
     procedure OllamaManagerConnected(Sender: TObject);
     procedure OllamaManagerConnecting(Sender: TObject);
     procedure OllamaManagerError(Sender: TObject; Kind: TOllamaErrorKind; const ModelName: string; const ErrorMsg: string);
+    procedure OllamaManagerModelStart(Sender: TObject; const ModelName: string; Success: boolean; const ErrorMsg: string);
+    procedure OllamaManagerModelStop(Sender: TObject; const ModelName: string; Success: boolean; const ErrorMsg: string);
     procedure TrayIconMouseUp(Sender: TObject; Button: TMouseButton; Shift: TShiftState; X, Y: integer);
   private
-
+    procedure ShowBalloonHint(const AMessage: string);
   public
-
   end;
 
 var
@@ -85,13 +86,25 @@ end;
 procedure TFormOllamaControl.OllamaManagerError(Sender: TObject; Kind: TOllamaErrorKind; const ModelName: string; const ErrorMsg: string);
 begin
   case Kind of
-    oekConnection: TrayIcon.BalloonHint := 'Ollama: connection failed - ' + ErrorMsg;
-    oekNotFound: TrayIcon.BalloonHint := 'Model not found: ' + ModelName;
+    oekConnection:
+      ShowBalloonHint('Ollama: connection failed - ' + ErrorMsg);
+    oekNotFound:
+      ShowBalloonHint('Model not found: ' + ModelName);
     else
-      TrayIcon.BalloonHint := ErrorMsg;
+      ShowBalloonHint(ErrorMsg);
   end;
-  TrayIcon.Hint := TrayIcon.BalloonHint;
-  TrayIcon.ShowBalloonHint;
+end;
+
+procedure TFormOllamaControl.OllamaManagerModelStart(Sender: TObject; const ModelName: string; Success: boolean; const ErrorMsg: string);
+begin
+  if Success then
+    ShowBalloonHint('Model started: ' + ModelName);
+end;
+
+procedure TFormOllamaControl.OllamaManagerModelStop(Sender: TObject; const ModelName: string; Success: boolean; const ErrorMsg: string);
+begin
+  if Success then
+    ShowBalloonHint('Model stopped: ' + ModelName);
 end;
 
 procedure TFormOllamaControl.TrayIconMouseUp(Sender: TObject; Button: TMouseButton; Shift: TShiftState; X, Y: integer);
@@ -105,6 +118,13 @@ begin
     SetForegroundWindow(Handle);
     PopupTray.PopUp;
   end;
+end;
+
+procedure TFormOllamaControl.ShowBalloonHint(const AMessage: string);
+begin
+  TrayIcon.BalloonHint := AMessage;
+  TrayIcon.Hint := AMessage;
+  TrayIcon.ShowBalloonHint;
 end;
 
 end.
