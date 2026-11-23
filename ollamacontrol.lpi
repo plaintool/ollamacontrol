@@ -58,10 +58,10 @@
     </RunParams>
     <RequiredPackages>
       <Item>
-        <PackageName Value="ollamakit"/>
+        <PackageName Value="LCL"/>
       </Item>
       <Item>
-        <PackageName Value="LCL"/>
+        <PackageName Value="ollamakit"/>
       </Item>
     </RequiredPackages>
     <Units>
@@ -70,7 +70,7 @@
         <IsPartOfProject Value="True"/>
       </Unit>
       <Unit>
-        <Filename Value="mainunit.pas"/>
+        <Filename Value="src\mainunit.pas"/>
         <IsPartOfProject Value="True"/>
         <ComponentName Value="FormOllamaControl"/>
         <HasResources Value="True"/>
@@ -78,7 +78,7 @@
         <UnitName Value="MainUnit"/>
       </Unit>
       <Unit>
-        <Filename Value="ollamasettings.pas"/>
+        <Filename Value="src\ollamasettings.pas"/>
         <IsPartOfProject Value="True"/>
         <UnitName Value="OllamaSettings"/>
       </Unit>
@@ -92,6 +92,7 @@
     </Target>
     <SearchPaths>
       <IncludeFiles Value="$(ProjOutDir)"/>
+      <OtherUnitFiles Value="src"/>
       <UnitOutputDirectory Value="lib\$(TargetCPU)-$(TargetOS)"/>
     </SearchPaths>
     <Parsing>
