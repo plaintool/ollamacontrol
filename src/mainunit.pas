@@ -1,3 +1,4 @@
+
 //-----------------------------------------------------------------------------------
 //  OllamaControl © 2026 by Alexander Tverskoy
 //  Licensed under the MIT License
@@ -31,10 +32,11 @@ type
     procedure OllamaManagerConnected(Sender: TObject);
     procedure OllamaManagerConnecting(Sender: TObject);
     procedure OllamaManagerError(Sender: TObject; Kind: TOllamaErrorKind; const ModelName: string; const ErrorMsg: string);
-    procedure OllamaManagerModelsRefreshed(Sender: TObject;
-      const Models: TStringList);
-    procedure OllamaManagerModelStart(Sender: TObject; const ModelName: string; Success: boolean; const ErrorMsg: string);
-    procedure OllamaManagerModelStop(Sender: TObject; const ModelName: string; Success: boolean; const ErrorMsg: string);
+    procedure OllamaManagerModelsRefreshed(Sender: TObject; const OldModels, NewModels: TStringList);
+    procedure OllamaManagerModelStart(Sender: TObject; const ModelName: string; External: boolean; Success: boolean;
+      const ErrorMsg: string);
+    procedure OllamaManagerModelStop(Sender: TObject; const ModelName: string; External: boolean;
+      Success: boolean; const ErrorMsg: string);
     procedure TrayIconMouseUp(Sender: TObject; Button: TMouseButton; Shift: TShiftState; X, Y: integer);
   private
     procedure ShowBalloonHint(const AMessage: string);
@@ -97,19 +99,37 @@ begin
   end;
 end;
 
-procedure TFormOllamaControl.OllamaManagerModelsRefreshed(Sender: TObject;
-  const Models: TStringList);
+procedure TFormOllamaControl.OllamaManagerModelsRefreshed(Sender: TObject; const OldModels, NewModels: TStringList);
+var
+  I: integer;
+  ModelName: string;
 begin
+  // Report added models
+  for I := 0 to NewModels.Count - 1 do
+  begin
+    ModelName := NewModels[I];
+    if OldModels.IndexOf(ModelName) < 0 then
+      ShowBalloonHint('Model added: ' + ModelName);
+  end;
 
+  // Report removed models
+  for I := 0 to OldModels.Count - 1 do
+  begin
+    ModelName := OldModels[I];
+    if NewModels.IndexOf(ModelName) < 0 then
+      ShowBalloonHint('Model removed: ' + ModelName);
+  end;
 end;
 
-procedure TFormOllamaControl.OllamaManagerModelStart(Sender: TObject; const ModelName: string; Success: boolean; const ErrorMsg: string);
+procedure TFormOllamaControl.OllamaManagerModelStart(Sender: TObject; const ModelName: string; External: boolean;
+  Success: boolean; const ErrorMsg: string);
 begin
   if Success then
     ShowBalloonHint('Model started: ' + ModelName);
 end;
 
-procedure TFormOllamaControl.OllamaManagerModelStop(Sender: TObject; const ModelName: string; Success: boolean; const ErrorMsg: string);
+procedure TFormOllamaControl.OllamaManagerModelStop(Sender: TObject; const ModelName: string; External: boolean;
+  Success: boolean; const ErrorMsg: string);
 begin
   if Success then
     ShowBalloonHint('Model stopped: ' + ModelName);
