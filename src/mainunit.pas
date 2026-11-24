@@ -31,6 +31,8 @@ type
     procedure OllamaManagerConnected(Sender: TObject);
     procedure OllamaManagerConnecting(Sender: TObject);
     procedure OllamaManagerError(Sender: TObject; Kind: TOllamaErrorKind; const ModelName: string; const ErrorMsg: string);
+    procedure OllamaManagerModelsRefreshed(Sender: TObject;
+      const Models: TStringList);
     procedure OllamaManagerModelStart(Sender: TObject; const ModelName: string; Success: boolean; const ErrorMsg: string);
     procedure OllamaManagerModelStop(Sender: TObject; const ModelName: string; Success: boolean; const ErrorMsg: string);
     procedure TrayIconMouseUp(Sender: TObject; Button: TMouseButton; Shift: TShiftState; X, Y: integer);
@@ -93,6 +95,12 @@ begin
     else
       ShowBalloonHint(ErrorMsg);
   end;
+end;
+
+procedure TFormOllamaControl.OllamaManagerModelsRefreshed(Sender: TObject;
+  const Models: TStringList);
+begin
+
 end;
 
 procedure TFormOllamaControl.OllamaManagerModelStart(Sender: TObject; const ModelName: string; Success: boolean; const ErrorMsg: string);

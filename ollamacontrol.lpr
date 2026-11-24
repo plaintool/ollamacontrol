@@ -1,4 +1,4 @@
-program ollamacontrol;
+program OllamaControl;
 
 {$mode objfpc}{$H+}
 {$codepage utf8}
