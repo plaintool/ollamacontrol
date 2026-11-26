@@ -66,6 +66,7 @@ begin
     JSONObj.Add('ConnectionTimeout', Mgr.ConnectionTimeout);
     JSONObj.Add('RequestTimeout', Mgr.RequestTimeout);
     JSONObj.Add('PullTimeout', Mgr.PullTimeout);
+    JSONObj.Add('KeepAlive', Mgr.KeepAlive);
     JSONObj.Add('Active', Mgr.Active);
 
     try
@@ -139,6 +140,9 @@ begin
 
       if JSONObj.FindPath('PullTimeout') <> nil then
         Mgr.PullTimeout := JSONObj.FindPath('PullTimeout').AsInteger;
+
+      if JSONObj.FindPath('KeepAlive') <> nil then
+        Mgr.KeepAlive := JSONObj.FindPath('KeepAlive').AsInteger;
 
       // Active is restored last so the final state matches what the user left
       if JSONObj.FindPath('Active') <> nil then
