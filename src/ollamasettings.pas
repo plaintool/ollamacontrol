@@ -17,6 +17,8 @@ uses
   SysUtils,
   fpjson,
   jsonparser,
+  OSUtils,
+  Consts,
   OllamaManager;
 
 // Saves BaseURL, ConnectionTimeout, RequestTimeout and PullTimeout of the
@@ -31,19 +33,10 @@ function LoadOllamaSettings(Form: TForm; out FirstRun: boolean): boolean;
 
 implementation
 
-const
-  OLLAMA_SETTINGS_FILE = 'ollama_settings.json';
-  OLLAMA_COMPONENT_NAME = 'OllamaManager';
-
 // Returns the full path to the settings file, creating its directory if needed
 function GetSettingsFileName: string;
-var
-  Dir: string;
 begin
-  Dir := GetAppConfigDir(False);
-  if Dir <> '' then
-    ForceDirectories(Dir);
-  Result := IncludeTrailingPathDelimiter(Dir) + OLLAMA_SETTINGS_FILE;
+  Result := TOS.GetSettingsDirectory(APP_NAME, OLLAMA_SETTINGS_FILE, OLLAMA_SETTINGS_FILE); // Get the settings file name
 end;
 
 // Looks up the TOllamaManager component by name inside the given form

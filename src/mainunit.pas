@@ -58,16 +58,12 @@ type
 var
   FormOllamaControl: TFormOllamaControl;
 
-const
-  REPO = 'plaintool/ollamacontrol';
-  APP_NAME = 'OllamaControl';
-
 implementation
 
-{$R *.lfm}
-
 uses
-  OllamaSettings, OSUtils;
+  Consts, OllamaSettings, OSUtils;
+
+  {$R *.lfm}
 
   { TFormOllamaControl }
 

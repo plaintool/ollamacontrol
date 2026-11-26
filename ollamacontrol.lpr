@@ -12,7 +12,7 @@ uses
   {$ENDIF}
   Interfaces, // this includes the LCL widgetset
   Forms,
-  MainUnit;
+  MainUnit, consts;
 
   {$R *.res}
 

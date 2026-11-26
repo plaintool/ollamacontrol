@@ -90,6 +90,11 @@
         <IsPartOfProject Value="True"/>
         <UnitName Value="OllamaSettings"/>
       </Unit>
+      <Unit>
+        <Filename Value="src\consts.pas"/>
+        <IsPartOfProject Value="True"/>
+        <UnitName Value="Consts"/>
+      </Unit>
     </Units>
   </ProjectOptions>
   <CompilerOptions>
