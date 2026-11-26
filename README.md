@@ -78,6 +78,25 @@ If there are missing dependencies, fix them by running:
 sudo apt-get install -f
 ```
 
+### Enable System Tray on Debian (GNOME)
+
+1. Install the AppIndicator extension:
+```bash
+   sudo apt update
+   sudo apt install gnome-shell-extension-appindicator
+```
+2. Log out and log back in to restart the GNOME session.
+3. Enable the extension:
+```bash
+   gnome-extensions enable ubuntu-appindicators@ubuntu.com
+```
+4. Verify that the extension is enabled:
+```bash
+   gnome-extensions info ubuntu-appindicators@ubuntu.com
+```
+
+The GNOME system tray is now enabled and supports AppIndicator/SNI icons.
+
 ### *RPM-based systems (Fedora, RHEL, CentOS, openSUSE, etc.)*
 
 Download the appropriate `.rpm` package for your system, or use `wget` directly. An example of using `wget` is provided on the release page.

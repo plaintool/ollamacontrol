@@ -70,6 +70,8 @@ begin
     JSONObj.Add('Active', Mgr.Active);
 
     try
+      ForceDirectories(ExtractFileDir(FileName));
+
       with TStringList.Create do
       try
         Text := JSONObj.FormatJSON;

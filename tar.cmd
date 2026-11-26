@@ -1,1 +1,1 @@
-C:\Windows\System32\tar -cvf plainconsole.tar --exclude=plainconsole.tar --exclude=samples --exclude=installer --exclude=lib --exclude=.git --exclude=*.exe *
+C:\Windows\System32\tar -cvf ollamacontrol.tar --exclude=ollamacontrol.tar --exclude=samples --exclude=installer --exclude=lib --exclude=.git --exclude=*.exe *
