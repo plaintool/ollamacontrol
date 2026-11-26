@@ -5,9 +5,46 @@
 [![Platform: Windows Linux](https://img.shields.io/badge/Platform-Windows_Linux-yellow)](#)
 [![Latest Release](https://img.shields.io/github/v/release/plaintool/ollamacontrol?label=Release)](https://github.com/plaintool/ollamacontrol/releases/latest)
 
+OllamaControl is a lightweight desktop application that provides system tray control over a running [Ollama](https://ollama.com) server. With a single tray icon it can start, stop, monitor and manage local and remote models, and it reports connection state, errors, model additions and removals, and operation outcomes through balloon hints. The application is built on the `OllamaManager` component of the OllamaKit package and stores the Ollama server address and timeouts in a JSON settings file.
+
 ![sample1](samples/sample1.png)
 
-OllamaControl is a lightweight desktop application that provides system tray control over a running [Ollama](https://ollama.com) server. With a single tray icon it can start, stop, monitor and manage local and remote models, and it reports connection state, errors, model additions and removals, and operation outcomes through balloon hints. The application is built on the `OllamaManager` component of the OllamaKit package and stores the Ollama server address and timeouts in a JSON settings file.
+## Functionality
+
+### Tray icon
+
+OllamaControl runs as a single desktop application that exposes its functionality through one system tray icon. The tray icon is the main user interface: its tooltip and balloon hints display the current connection state, errors, model additions and removals, and operation outcomes. The application itself handles the tray click events and displays the related balloon hints.
+
+Clicking the tray icon with the left or the right mouse button opens the popup menu. The menu is displayed manually through the tray icon popup menu, so the LCL does not open it on its own.
+
+### Popup menu
+
+The tray popup menu provides the user with direct control over the Ollama server. The menu is assembled dynamically and its content depends on the current connection state.
+
+- **Pull model...** lets the user download a model from the Ollama library by entering its name (for example, `llama3.2`) and starting the pull. While the pull is in progress, the menu displays a disabled entry with a live progress percentage.
+- **Keep Alive** opens a submenu with the options `Forever`, `1 hour`, `2 hours` and `3 hours`, which set the keep-alive period for running models.
+- **Installed models** shows the models installed on the server. Through subitems the user can start or stop a model, delete it, copy its name to the clipboard, or open detailed information. If a model is currently starting, the menu shows a live loading progress and disables stop/delete.
+- **Loading models** shows models that are currently being pulled, with live progress percentages.
+- **Server...** opens a dialog that lets the user change the Ollama server address.
+- **Connect / Disconnect** enables or disables connection attempts.
+
+Separators are placed between the menu groups, and the visibility of each group can be configured.
+
+### Connection states
+
+The menu reflects the current state of the Ollama server:
+
+- When the server is connected, the pull, keep-alive and model management entries are available.
+- While an initial connection is being established, the connect entry turns into a disabled `Connecting...` label.
+- When the server is unavailable and no attempt is running, the menu shows `Server unavailable (click to retry)`.
+
+### Operation outcomes and notifications
+
+The application notifies the user about connection state, errors, model additions and removals, and operation outcomes through balloon hints.
+
+### Settings
+
+The user-configurable behavior includes the Ollama server address, keep-alive timeout, context length, thinking mode, timeouts, automatic refresh, menu sections and model state monitoring. The Ollama server address and timeouts are persisted in a JSON settings file.
 
 ## Installation
 
