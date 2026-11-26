@@ -12,6 +12,12 @@ object FormOllamaControl: TFormOllamaControl
     Top = 104
     object MenuItem1: TMenuItem
       Caption = 'Help'
+      object MenuItem4: TMenuItem
+        Action = ACheckUpdates
+      end
+      object Separator1: TMenuItem
+        Caption = '-'
+      end
       object MenuItem2: TMenuItem
         Action = ADonate
       end
@@ -7432,10 +7438,10 @@ object FormOllamaControl: TFormOllamaControl
   object ActionList: TActionList
     Left = 48
     Top = 32
-    object AExit: TAction
-      Category = 'File'
-      Caption = 'Exit'
-      OnExecute = AExitExecute
+    object ACheckUpdates: TAction
+      Category = 'Help'
+      Caption = 'Check Updates...'
+      OnExecute = ACheckUpdatesExecute
     end
     object ADonate: TAction
       Category = 'Help'
@@ -7446,6 +7452,11 @@ object FormOllamaControl: TFormOllamaControl
       Category = 'Help'
       Caption = 'About...'
       OnExecute = AAboutExecute
+    end
+    object AExit: TAction
+      Category = 'File'
+      Caption = 'Exit'
+      OnExecute = AExitExecute
     end
   end
   object AppDialogs: TAppDialogs

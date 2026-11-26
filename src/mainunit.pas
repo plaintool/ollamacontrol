@@ -13,7 +13,7 @@ interface
 
 uses
   Classes, SysUtils, Forms, Controls, Graphics, Dialogs, Menus, ExtCtrls,
-  ActnList, LCLIntf, AppDialogs, OllamaManager;
+  ActnList, LCLIntf, AppDialogs, OllamaManager, CheckUpdates;
 
 type
 
@@ -21,6 +21,7 @@ type
 
   TFormOllamaControl = class(TForm)
     AAbout: TAction;
+    ACheckUpdates: TAction;
     ADonate: TAction;
     AExit: TAction;
     ActionList: TActionList;
@@ -29,9 +30,12 @@ type
     MenuItem1: TMenuItem;
     MenuItem2: TMenuItem;
     MenuItem3: TMenuItem;
+    MenuItem4: TMenuItem;
     OllamaManager: TOllamaManager;
     PopupTray: TPopupMenu;
+    Separator1: TMenuItem;
     TrayIcon: TTrayIcon;
+    procedure ACheckUpdatesExecute(Sender: TObject);
     procedure FormCreate(Sender: TObject);
     procedure FormDestroy(Sender: TObject);
     procedure AAboutExecute(Sender: TObject);
@@ -54,6 +58,10 @@ type
 var
   FormOllamaControl: TFormOllamaControl;
 
+const
+  REPO = 'plaintool/ollamacontrol';
+  APP_NAME = 'OllamaControl';
+
 implementation
 
 {$R *.lfm}
@@ -73,6 +81,13 @@ begin
 
   // Normalize install path
   TOS.RegAutoStart(True, 'OllamaControl', '');
+end;
+
+procedure TFormOllamaControl.ACheckUpdatesExecute(Sender: TObject);
+var
+  LatestVersion: string;
+begin
+  CheckGithubLatestVersion(LatestVersion, REPO, APP_NAME);
 end;
 
 procedure TFormOllamaControl.FormDestroy(Sender: TObject);
