@@ -13,22 +13,30 @@ interface
 
 uses
   Classes, SysUtils, Forms, Controls, Graphics, Dialogs, Menus, ExtCtrls,
-  ActnList, LCLIntf, OllamaManager;
+  ActnList, LCLIntf, AppDialogs, OllamaManager;
 
 type
 
   { TFormOllamaControl }
 
   TFormOllamaControl = class(TForm)
+    AAbout: TAction;
+    ADonate: TAction;
     AExit: TAction;
     ActionList: TActionList;
+    AppDialogs: TAppDialogs;
     MenuExit: TMenuItem;
+    MenuItem1: TMenuItem;
+    MenuItem2: TMenuItem;
+    MenuItem3: TMenuItem;
     OllamaManager: TOllamaManager;
     PopupTray: TPopupMenu;
     TrayIcon: TTrayIcon;
-    procedure AExitExecute(Sender: TObject);
     procedure FormCreate(Sender: TObject);
     procedure FormDestroy(Sender: TObject);
+    procedure AAboutExecute(Sender: TObject);
+    procedure ADonateExecute(Sender: TObject);
+    procedure AExitExecute(Sender: TObject);
     procedure OllamaManagerConnected(Sender: TObject);
     procedure OllamaManagerConnecting(Sender: TObject);
     procedure OllamaManagerError(Sender: TObject; Kind: TOllamaErrorKind; const ModelName: string; const ErrorMsg: string);
@@ -70,6 +78,16 @@ end;
 procedure TFormOllamaControl.FormDestroy(Sender: TObject);
 begin
   SaveOllamaSettings(Self);
+end;
+
+procedure TFormOllamaControl.ADonateExecute(Sender: TObject);
+begin
+  AppDialogs.ShowDonate;
+end;
+
+procedure TFormOllamaControl.AAboutExecute(Sender: TObject);
+begin
+  AppDialogs.ShowAbout;
 end;
 
 procedure TFormOllamaControl.AExitExecute(Sender: TObject);

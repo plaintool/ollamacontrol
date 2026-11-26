@@ -10,3 +10,7 @@
 	path = libs/toolkit
 	url = https://github.com/plainlib/toolkit.git
 	branch = main
+[submodule "libs/designkit"]
+	path = libs/designkit
+	url = https://github.com/plainlib/designkit.git
+	branch = main
