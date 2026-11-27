@@ -14,3 +14,7 @@
 	path = libs/designkit
 	url = https://github.com/plainlib/designkit.git
 	branch = main
+[submodule "libs/synapse"]
+	path = libs/synapse
+	url = https://github.com/plainlib/synapse.git
+	branch = master
