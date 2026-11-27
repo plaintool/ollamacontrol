@@ -17,7 +17,7 @@
     <VersionInfo>
       <UseVersionInfo Value="True"/>
       <MajorVersionNr Value="1"/>
-      <StringTable CompanyName="plaintool" ProductName="OllamaControl" ProductVersion="1.0.0"/>
+      <StringTable CompanyName="plaintool" FileDescription="OllamaControl" LegalCopyright="Alexander Tverskoy" ProductName="OllamaControl" ProductVersion="1.0.0"/>
     </VersionInfo>
     <BuildModes>
       <Item Name="Debug" Default="True"/>
