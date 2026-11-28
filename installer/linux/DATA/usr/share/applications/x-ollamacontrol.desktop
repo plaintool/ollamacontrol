@@ -1,0 +1,8 @@
+[Desktop Entry]
+Name=OllamaControl
+Exec=/usr/bin/ollamacontrol
+Type=Application
+Terminal=false
+Icon=x-ollamacontrol
+Categories=Development;Utility;
+StartupWMClass=OllamaControl

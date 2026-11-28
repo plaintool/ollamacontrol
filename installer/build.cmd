@@ -1,0 +1,124 @@
+@echo off
+setlocal
+
+:: Define paths
+SET "SOURCE_DIR=%~dp0"
+SET "VERSION=%VERSION%"
+IF "%~2" NEQ "" (
+    SET "VERSION=%~2"
+)
+IF "%VERSION%"=="" (
+    FOR /F "usebackq delims=" %%i IN ("%SOURCE_DIR%..\VERSION") DO SET "VERSION=%%i"
+)
+
+:: Check if platform parameter is provided
+IF "%1"=="" (
+    SET "PLATFORM=x64"
+) ELSE (
+    SET "PLATFORM=%1"
+)
+
+:: Validate platform parameter
+IF NOT "%PLATFORM%"=="x64" IF NOT "%PLATFORM%"=="x86" (
+    echo Error: Invalid platform parameter. Use x64 or x86.
+    echo Example: %0 x64
+    echo Example: %0 x86
+    exit /b 1
+)
+
+echo.
+echo ############################################################
+echo                  Build MSI %PLATFORM% peruser              
+echo ############################################################
+echo.
+
+:: --- Build peruser ---
+echo Compiling msisetup_peruser.wxs with candle for %PLATFORM%...
+candle -nologo "%SOURCE_DIR%\msisetup_peruser.wxs" -out "%SOURCE_DIR%\peruser.wixobj" -ext WixUIExtension -dPlatform=%PLATFORM% -dVersion=%VERSION%
+echo Linking peruser.wixobj into ollamacontrol-%VERSION%-%PLATFORM%.msi with light...
+light -nologo -sice:ICE61 -sice:ICE91 "%SOURCE_DIR%\peruser.wixobj" -out "%SOURCE_DIR%\ollamacontrol-%VERSION%-%PLATFORM%.msi" -ext WixUIExtension
+echo File created: ollamacontrol-%VERSION%-%PLATFORM%.msi
+echo.
+
+echo.
+echo ############################################################
+echo                   Build MSI %PLATFORM% permachine          
+echo ############################################################
+echo.
+
+:: --- Build permachine ---
+echo Compiling msisetup_permachine.wxs with candle for %PLATFORM%...
+candle -nologo "%SOURCE_DIR%\msisetup_permachine.wxs" -out "%SOURCE_DIR%\permachine.wixobj" -ext WixUIExtension -dPlatform=%PLATFORM% -dVersion=%VERSION%
+echo Linking permachine.wixobj into ollamacontrol-%VERSION%-%PLATFORM%-allusers.msi with light...
+light -nologo -sice:ICE61 "%SOURCE_DIR%\permachine.wixobj" -out "%SOURCE_DIR%\ollamacontrol-%VERSION%-%PLATFORM%-allusers.msi" -ext WixUIExtension
+echo File created: ollamacontrol-%VERSION%-%PLATFORM%-allusers.msi
+echo.
+
+:: --- Clean temporary files ---
+echo Deleting temporary .wixobj and .wixpdb files...
+del /q "%SOURCE_DIR%\*.wixobj" >nul
+del /q "%SOURCE_DIR%\*.wixpdb" >nul
+echo Cleanup completed.
+echo.
+
+echo.
+echo ############################################################
+echo                       Sign %PLATFORM% installers           
+echo ############################################################
+echo.
+
+:: --- Sign installers ---
+IF "%SIGNTOOL%"=="" (
+    SET "SIGNTOOL=C:\Program Files (x86)\Windows Kits\10\bin\10.0.26100.0\x64\signtool.exe"
+)
+IF "%CERTFILE%"=="" (
+    IF EXIST "%SOURCE_DIR%AlexanderT.pfx" (
+        SET "CERTFILE=%SOURCE_DIR%AlexanderT.pfx"
+    ) ELSE (
+        IF NOT "%CERT_PFX%"=="" (
+            SET "CERTFILE=%TEMP%\ollamacontrol-cert.pfx"
+            powershell -NoProfile -Command "[IO.File]::WriteAllBytes('%TEMP%\\ollamacontrol-cert.pfx',[Convert]::FromBase64String($env:CERT_PFX))"
+        ) ELSE (
+            SET "CERTFILE="
+        )
+    )
+)
+SET "CERTPASS=1234"
+::SET "TIMESTAMP_URL=http://timestamp.digicert.com"
+SET "TIMESTAMP_URL=http://timestamp.sectigo.com"
+::SET "TIMESTAMP_URL=http://ts.ssl.com"
+
+if not "%CERTFILE%"=="" (
+    if exist "%CERTFILE%" (
+        if exist "%SIGNTOOL%" (
+            echo Signing MSI files...
+            "%SIGNTOOL%" sign /f "%CERTFILE%" /p "%CERTPASS%" /fd SHA256 /tr %TIMESTAMP_URL% /td SHA256 "%SOURCE_DIR%\ollamacontrol-%VERSION%-%PLATFORM%.msi" < nul
+            IF %ERRORLEVEL% EQU 0 (
+                echo Signing of ollamacontrol-%VERSION%-%PLATFORM%.msi completed successfully
+            ) else (
+                echo Signing failed for ollamacontrol-%VERSION%-%PLATFORM%.msi
+            )
+
+            "%SIGNTOOL%" sign /f "%CERTFILE%" /p "%CERTPASS%" /fd SHA256 /tr %TIMESTAMP_URL% /td SHA256 "%SOURCE_DIR%\ollamacontrol-%VERSION%-%PLATFORM%-allusers.msi" < nul
+            IF %ERRORLEVEL% EQU 0 (
+                echo Signing of ollamacontrol-%VERSION%-%PLATFORM%-allusers.msi completed successfully
+            ) else (
+                echo Signing failed for ollamacontrol-%VERSION%-%PLATFORM%-allusers.msi
+            )
+        ) else (
+            echo Skipping signing: signtool not found.
+        )
+    ) else (
+        echo Skipping signing: cert file not found.
+    )
+) else (
+    echo Skipping signing: CERTFILE not set.
+)
+
+:: --- Portable ---
+if "%BUILD_PORTABLE%"=="1" (
+    call "%~dp0buildportable.cmd" "%PLATFORM%" "%VERSION%"
+)
+
+endlocal
+echo Build and signing completed successfully!

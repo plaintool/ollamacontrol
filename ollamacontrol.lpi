@@ -30,6 +30,7 @@
           </Target>
           <SearchPaths>
             <IncludeFiles Value="$(ProjOutDir)"/>
+            <OtherUnitFiles Value="src"/>
             <UnitOutputDirectory Value="lib\$(TargetCPU)-$(TargetOS)"/>
           </SearchPaths>
           <CodeGeneration>
@@ -51,6 +52,11 @@
               </Win32>
             </Options>
           </Linking>
+          <Other>
+            <CompilerMessages>
+              <IgnoredMessages idx5024="True"/>
+            </CompilerMessages>
+          </Other>
         </CompilerOptions>
       </Item>
     </BuildModes>
@@ -63,19 +69,23 @@
     </RunParams>
     <RequiredPackages>
       <Item>
-        <PackageName Value="designkit"/>
-      </Item>
-      <Item>
         <PackageName Value="LCL"/>
       </Item>
       <Item>
+        <PackageName Value="darkmode"/>
+      </Item>
+      <Item>
         <PackageName Value="ollamakit"/>
+      </Item>
+      <Item>
+        <PackageName Value="designkit"/>
       </Item>
     </RequiredPackages>
     <Units>
       <Unit>
         <Filename Value="ollamacontrol.lpr"/>
         <IsPartOfProject Value="True"/>
+        <UnitName Value="OllamaControl"/>
       </Unit>
       <Unit>
         <Filename Value="src\mainunit.pas"/>

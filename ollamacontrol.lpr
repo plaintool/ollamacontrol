@@ -1,3 +1,9 @@
+//-----------------------------------------------------------------------------------
+//  OllamaControl © 2026 by Alexander Tverskoy
+//  Licensed under the MIT License
+//  You may obtain a copy of the License at https://opensource.org/licenses/MIT
+//-----------------------------------------------------------------------------------
+
 program OllamaControl;
 
 {$mode objfpc}{$H+}
@@ -12,7 +18,14 @@ uses
   {$ENDIF}
   Interfaces, // this includes the LCL widgetset
   Forms,
-  MainUnit, consts;
+  openssl,
+  opensslsockets,
+  MainUnit
+  {$IFDEF WINDOWS}
+  ,uDarkStyle
+  ,uWin32WidgetSetDark
+  {$ENDIF}
+  ;
 
   {$R *.res}
 
@@ -21,8 +34,13 @@ begin
   GlobalSkipIfNoLeaks := True;
   {$ENDIF}
 
+  InitSSLInterface;
+  {$IFDEF WINDOWS}
+  ApplyDarkStyle;
+  {$ENDIF}
+
   RequireDerivedFormResource := True;
-  Application.Scaled:=True;
+  Application.Scaled := True;
   {$PUSH}
   {$WARN 5044 OFF}
   Application.ShowMainForm := False;

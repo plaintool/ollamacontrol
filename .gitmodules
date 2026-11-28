@@ -18,3 +18,11 @@
 	path = libs/synapse
 	url = https://github.com/plainlib/synapse.git
 	branch = master
+[submodule "libs/openssl"]
+	path = libs/openssl
+	url = https://github.com/plainlib/openssl.git
+	branch = main
+[submodule "libs/darkmode"]
+	path = libs/darkmode
+	url = https://github.com/plainlib/darkmode.git
+	branch = main

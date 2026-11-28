@@ -1,0 +1,116 @@
+<?xml version="1.0" ?>
+<XML_DIZ_INFO>
+	<MASTER_PAD_VERSION_INFO>
+		<MASTER_PAD_VERSION>3.11</MASTER_PAD_VERSION>
+		<MASTER_PAD_EDITOR>OllamaControl 1.0.0</MASTER_PAD_EDITOR>
+		<MASTER_PAD_INFO>Portable Application Description, or PAD for short, is a data set that is used by shareware authors to disseminate information to anyone interested in their software products. To find out more go to http://pad.asp-software.org</MASTER_PAD_INFO>
+	</MASTER_PAD_VERSION_INFO>
+	<Company_Info>
+		<Company_Name>plaintool</Company_Name>
+		<Address_1 />
+		<Address_2 />
+		<City_Town />
+		<State_Province />
+		<Zip_Postal_Code />
+		<Country />
+		<Company_WebSite_URL>http://github.com/plaintool</Company_WebSite_URL>
+		<Contact_Info>
+			<Author_First_Name>Alexander</Author_First_Name>
+			<Author_Last_Name>T</Author_Last_Name>
+			<Author_Email>astverskoy@gmail.com</Author_Email>
+			<Contact_First_Name>Alexander</Contact_First_Name>
+			<Contact_Last_Name>T</Contact_Last_Name>
+			<Contact_Email>astverskoy@gmail.com</Contact_Email>
+		</Contact_Info>
+		<Support_Info>
+			<Sales_Email />
+			<Support_Email>astverskoy@gmail.com</Support_Email>
+			<General_Email />
+			<Sales_Phone />
+			<Support_Phone />
+			<General_Phone />
+			<Fax_Phone />
+		</Support_Info>
+	</Company_Info>
+	<Program_Info>
+		<Program_Name>OllamaControl</Program_Name>
+		<Program_Version>1.0.0</Program_Version>
+		<Program_Release_Month>01</Program_Release_Month>
+		<Program_Release_Day>01</Program_Release_Day>
+		<Program_Release_Year>2027</Program_Release_Year>
+		<Program_Cost_Dollars />
+		<Program_Cost_Other_Code />
+		<Program_Cost_Other />
+		<Program_Type>Freeware</Program_Type>
+		<Program_Release_Status>New Release</Program_Release_Status>
+		<Program_Install_Support>Install and Uninstall</Program_Install_Support>
+		<Program_OS_Support>Linux,Win7 x32,Win7 x64,WinOther,WinXP,Other,Windows 7,Windows 8,Windows 10,Windows 11</Program_OS_Support>
+		<Program_Language>English</Program_Language>
+		<Program_Change_Info />
+		<Program_Specific_Category>Development</Program_Specific_Category>
+		<Program_Category_Class>Development::Other</Program_Category_Class>
+		<Program_System_Requirements />
+		<File_Info>
+			<File_Size_Bytes>4179032</File_Size_Bytes>
+			<File_Size_K>4081</File_Size_K>
+			<File_Size_MB>3.99</File_Size_MB>
+		</File_Info>
+		<Expire_Info>
+			<Has_Expire_Info>N</Has_Expire_Info>
+			<Expire_Count />
+			<Expire_Based_On />
+			<Expire_Other_Info />
+			<Expire_Month />
+			<Expire_Day />
+			<Expire_Year />
+		</Expire_Info>
+	</Program_Info>
+	<Program_Descriptions>
+		<English>
+			<Keywords>lazarus, free-pascal, ollama, tray, control</Keywords>
+			<Char_Desc_45>OllamaControl control over a running Ollama</Char_Desc_45>
+			<Char_Desc_80>OllamaControl provides system tray control over a running Ollama</Char_Desc_80>
+			<Char_Desc_250>OllamaControl is a lightweight desktop application that provides system tray control over a running [Ollama](https://ollama.com) server. With a single tray icon it can start, stop, monitor and manage local and remote models.</Char_Desc_250>
+			<Char_Desc_450>OllamaControl is a lightweight desktop application that provides system tray control over a running [Ollama](https://ollama.com) server. With a single tray icon it can start, stop, monitor and manage local and remote models, and it reports connection state, errors, model additions and removals, and operation outcomes through balloon hints. The application is built on the `OllamaManager` component of the OllamaKit package and stores the Ollama server address and timeouts in a JSON settings file.</Char_Desc_450>
+			<Char_Desc_2000>OllamaControl is a lightweight desktop application that provides system tray control over a running [Ollama](https://ollama.com) server. With a single tray icon it can start, stop, monitor and manage local and remote models, and it reports connection state, errors, model additions and removals, and operation outcomes through balloon hints. The application is built on the `OllamaManager` component of the OllamaKit package and stores the Ollama server address and timeouts in a JSON settings file.
+OllamaControl runs as a single desktop application that exposes its functionality through one system tray icon. The tray icon is the main user interface: its tooltip and balloon hints display the current connection state, errors, model additions and removals, and operation outcomes. The application itself handles the tray click events and displays the related balloon hints.
+
+Clicking the tray icon with the left or the right mouse button opens the popup menu. The menu is displayed manually through the tray icon popup menu, so the LCL does not open it on its own.
+The tray popup menu provides the user with direct control over the Ollama server. The menu is assembled dynamically and its content depends on the current connection state.</Char_Desc_2000>
+		</English>
+	</Program_Descriptions>
+	<Web_Info>
+		<Application_URLs>
+			<Application_Info_URL>http://github.com/plaintool/ollamacontrol</Application_Info_URL>
+			<Application_Order_URL>http://github.com/plaintool/ollamacontrol/releases/latest</Application_Order_URL>
+			<Application_Screenshot_URL>http://raw.githubusercontent.com/plaintool/ollamacontrol/main/samples/sample1.png</Application_Screenshot_URL>
+			<Application_Icon_URL>http://raw.githubusercontent.com/plaintool/ollamacontrol/main/samples/ollamacontrol32.png</Application_Icon_URL>
+			<Application_XML_File_URL>http://raw.githubusercontent.com/plaintool/ollamacontrol/refs/heads/main/installer/ollamacontrol.xml</Application_XML_File_URL>
+		</Application_URLs>
+		<Download_URLs>
+			<Primary_Download_URL>http://github.com/plaintool/ollamacontrol/releases/download/v1.2.2/ollamacontrol-1.2.2-any-x86-x64.exe</Primary_Download_URL>
+			<Secondary_Download_URL />
+			<Additional_Download_URL_1>http://github.com/plaintool/ollamacontrol/releases/download/v1.2.2/ollamacontrol-1.2.2-x64.msi</Additional_Download_URL_1>
+			<Additional_Download_URL_2>http://github.com/plaintool/ollamacontrol/releases/download/v1.2.2/ollamacontrol-1.2.2-x86.msi</Additional_Download_URL_2>
+		</Download_URLs>
+	</Web_Info>
+	<Permissions>
+		<Distribution_Permissions>This software is distributed under the terms of the GNU General Public License v3.0.
+You are allowed to copy, distribute, and modify the program, provided that any
+redistribution or derivative work is licensed under GPLv3 and the source code
+is made available.</Distribution_Permissions>
+		<EULA>This program is free software: you can redistribute it and/or modify
+it under the terms of the MIT License.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+See the MIT License for more details.
+</EULA>
+	</Permissions>
+	<ASP>
+		<ASP_FORM>Y</ASP_FORM>
+		<ASP_Member>N</ASP_Member>
+		<ASP_Member_Number />
+	</ASP>
+</XML_DIZ_INFO>
