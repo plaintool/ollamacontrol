@@ -60,7 +60,7 @@ var
 implementation
 
 uses
-  Consts, OllamaSettings, OSUtils;
+  Consts, OllamaSettings, OSUtils, DarkUtils, ColorHelper;
 
   {$R *.lfm}
 
@@ -73,6 +73,9 @@ begin
   // Restore BaseURL, timeouts and the last connection state; on first run
   // the component keeps its constructor defaults and FirstRun is set to True
   LoadOllamaSettings(Self, FirstRun);
+
+  OllamaManager.InfoGridLineColor := TDarkUtils.ThemeColor(clLine, clLineDark);
+  OllamaManager.InfoAlternateColor := TDarkUtils.ThemeColor(clLightGray, clLightGrayDark);
 
   // Normalize install path
   TOS.RegAutoStart(True, 'OllamaControl', '');
