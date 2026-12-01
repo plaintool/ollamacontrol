@@ -53,7 +53,7 @@ var
   Mgr: TCustomOllamaManager;
   JSONObj: TJSONObject;
   FileName: string;
-  GroupsArray: TJSONArray;
+  GroupsArray, FavoritesArray: TJSONArray;
   I: integer;
 begin
   Result := False;
@@ -76,6 +76,10 @@ begin
       GroupsArray.Add(Mgr.Groups[I]);
     JSONObj.Add('Groups', GroupsArray);
 
+    FavoritesArray := TJSONArray.Create;
+    for I := 0 to Mgr.Favorites.Count - 1 do
+      FavoritesArray.Add(Mgr.Favorites[I]);
+    JSONObj.Add('Favorites', FavoritesArray);
     try
       ForceDirectories(ExtractFileDir(FileName));
 
@@ -163,6 +167,13 @@ begin
         Mgr.Groups.Clear;
         for I := 0 to TJSONArray(JSONObj.FindPath('Groups')).Count - 1 do
           Mgr.Groups.Add(TJSONArray(JSONObj.FindPath('Groups')).Strings[I]);
+      end;
+
+      if JSONObj.FindPath('Favorites') is TJSONArray then
+      begin
+        Mgr.Favorites.Clear;
+        for I := 0 to TJSONArray(JSONObj.FindPath('Favorites')).Count - 1 do
+          Mgr.Favorites.Add(TJSONArray(JSONObj.FindPath('Favorites')).Strings[I]);
       end;
     finally
       JSONData.Free;
