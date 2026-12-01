@@ -53,6 +53,8 @@ var
   Mgr: TCustomOllamaManager;
   JSONObj: TJSONObject;
   FileName: string;
+  GroupsArray: TJSONArray;
+  I: integer;
 begin
   Result := False;
   Mgr := GetManager(Form);
@@ -68,6 +70,11 @@ begin
     JSONObj.Add('PullTimeout', Mgr.PullTimeout);
     JSONObj.Add('KeepAlive', Mgr.KeepAlive);
     JSONObj.Add('Active', Mgr.Active);
+
+    GroupsArray := TJSONArray.Create;
+    for I := 0 to Mgr.Groups.Count - 1 do
+      GroupsArray.Add(Mgr.Groups[I]);
+    JSONObj.Add('Groups', GroupsArray);
 
     try
       ForceDirectories(ExtractFileDir(FileName));
@@ -97,6 +104,7 @@ var
   FileName: string;
   FileStream: TFileStream;
   FileContent: string;
+  I: integer;
 begin
   Result := False;
   FirstRun := False;
@@ -149,6 +157,13 @@ begin
       // Active is restored last so the final state matches what the user left
       if JSONObj.FindPath('Active') <> nil then
         Mgr.Active := JSONObj.FindPath('Active').AsBoolean;
+
+      if JSONObj.FindPath('Groups') is TJSONArray then
+      begin
+        Mgr.Groups.Clear;
+        for I := 0 to TJSONArray(JSONObj.FindPath('Groups')).Count - 1 do
+          Mgr.Groups.Add(TJSONArray(JSONObj.FindPath('Groups')).Strings[I]);
+      end;
     finally
       JSONData.Free;
     end;
