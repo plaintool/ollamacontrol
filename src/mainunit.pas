@@ -12,7 +12,7 @@ interface
 
 uses
   Classes, SysUtils, Forms, Controls, Graphics, Dialogs, Menus, ExtCtrls,
-  ActnList, LCLIntf, AppDialogs, OllamaManager, CheckUpdates;
+  ActnList, LCLIntf, AppDialogs, OllamaManager, OllamaUtils, CheckUpdates;
 
 type
 
