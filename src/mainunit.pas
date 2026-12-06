@@ -48,6 +48,7 @@ type
       const ErrorMsg: string);
     procedure OllamaManagerModelStop(Sender: TObject; const ModelName: string; External: boolean;
       Success: boolean; const ErrorMsg: string);
+    procedure OllamaManagerModelUpdated(Sender: TObject; const ModelName: string; UpdateResult: TOllamaModelUpdateResult);
     procedure TrayIconMouseUp(Sender: TObject; Button: TMouseButton; Shift: TShiftState; X, Y: integer);
   private
     procedure ShowBalloonHint(const AMessage: string);
@@ -164,6 +165,18 @@ procedure TFormOllamaControl.OllamaManagerModelStop(Sender: TObject; const Model
 begin
   if Success then
     ShowBalloonHint('Model stopped: ' + ModelName);
+end;
+
+procedure TFormOllamaControl.OllamaManagerModelUpdated(Sender: TObject; const ModelName: string; UpdateResult: TOllamaModelUpdateResult);
+begin
+  case UpdateResult of
+    murUpdated:
+      ShowBalloonHint(Format(rsModelUpdated, [ModelName]));
+    murUnchanged:
+      ShowBalloonHint(Format(rsModelUpdateUnchanged, [ModelName]));
+    murUnknown:
+      ShowBalloonHint(Format(rsModelUpdateUnknown, [ModelName]));
+  end;
 end;
 
 procedure TFormOllamaControl.TrayIconMouseUp(Sender: TObject; Button: TMouseButton; Shift: TShiftState; X, Y: integer);

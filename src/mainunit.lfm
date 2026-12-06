@@ -39,6 +39,7 @@ object FormOllamaControl: TFormOllamaControl
     OnModelsRefreshed = OllamaManagerModelsRefreshed
     OnModelStart = OllamaManagerModelStart
     OnModelStop = OllamaManagerModelStop
+    OnModelUpdated = OllamaManagerModelUpdated
     Left = 176
     Top = 104
   end
