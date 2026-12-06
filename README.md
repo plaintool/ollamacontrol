@@ -42,6 +42,28 @@ The menu reflects the current state of the Ollama server:
 
 The application notifies the user about connection state, errors, model additions and removals, and operation outcomes through balloon hints.
 
+### Favorites
+
+The user can mark models as favorites. Favorite models are displayed at the top of the installed models list and are prefixed with a star (`★`). Through the model context menu, the user can add a model to the favorites or remove it from them. The favorites are persisted in the JSON settings file.
+
+![favorites](samples/favorites.png)
+
+### Model groups
+
+The user can organize installed models into groups. Through the model context menu, the user can move a model to a group or remove it from the current group. Models assigned to a group are shown under a group header in the model list.
+
+![grouping](samples/grouping.png)
+
+### Model cloning
+
+The user can clone an installed model. The clone dialog opens with the source model parameters that the user can edit, including the new model name. The clone is created on the server under the new name with the edited parameters. A model can also be copied directly under a new name using the copy operation.
+
+![cloning](samples/cloning.png)
+
+### Model updates
+
+The user can update an installed model to the latest version available on the Ollama server. The update runs in the background and the menu shows live progress with the cancel option. After the update, the manager compares the model digest before and after the operation and reports whether the model was updated or remained unchanged.
+
 ### Settings
 
 The user-configurable behavior includes the Ollama server address, keep-alive timeout, context length, thinking mode, timeouts, automatic refresh, menu sections and model state monitoring. The Ollama server address and timeouts are persisted in a JSON settings file.
