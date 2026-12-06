@@ -139,8 +139,14 @@ exit /b 0
 :: Main part
 :Main
 
+:: Build OpenSSL (no lpk, no revert, build disabled)
+call :BuildComponent OpenSSL openssl main "" "" %DO_PULL% nobuild
+
 :: Build Synapse (with revert file laz_synapse.pas)
 call :BuildComponent Synapse synapse master laz_synapse.lpk laz_synapse.pas %DO_PULL% %DO_BUILD%
+
+:: Build DarkMode
+call :BuildComponent DarkMode darkmode main darkmode.lpk "" %DO_PULL% %DO_BUILD%
 
 :: Build Helpers
 call :BuildComponent Helpers helpers main helpers.lpk "" %DO_PULL% %DO_BUILD%

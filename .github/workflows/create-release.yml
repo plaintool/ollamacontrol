@@ -52,7 +52,7 @@ jobs:
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
           issues: true
-          pullRequests: false
+          pullRequests: true
           onlyLastTag: true
           excludeLabels: 'duplicate,question,invalid,wontfix'
           configureSections: |
@@ -80,6 +80,14 @@ jobs:
               }
           output: CHANGELOG.md
 
+      - name: Add localization PRs to changelog
+        if: steps.check_tags.outputs.HAS_TAGS == 'true'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          CURRENT_TAG: ${{ inputs.tag_name || github.event.inputs.tag_name }}
+        run: |         
+          python3 .github/scripts/add_localization_prs.py
+
       - name: Create placeholder changelog when not enough tags
         if: steps.check_tags.outputs.HAS_TAGS == 'false'
         run: |
@@ -106,9 +114,10 @@ jobs:
           Several installer options are available:
           | Description | Files |
           |-------------|-------|
+          | **Universal installer (EXE)** — universal installer for **x86 and x64**, supports installation **for the current user or for all users** | [ollamacontrol‑${VERSION}‑any‑x86‑x64.exe](https://github.com/plaintool/ollamacontrol/releases/download/${TAG}/ollamacontrol-${VERSION}-any-x86-x64.exe) |
           | **User installer (MSI)** — installs the application **for the current user** | [ollamacontrol‑${VERSION}‑x64.msi](https://github.com/plaintool/ollamacontrol/releases/download/${TAG}/ollamacontrol-${VERSION}-x64.msi)<br>[ollamacontrol‑${VERSION}‑x86.msi](https://github.com/plaintool/ollamacontrol/releases/download/${TAG}/ollamacontrol-${VERSION}-x86.msi) |
           | **System installer (MSI)** — installs the application **for all users on the system** | [ollamacontrol‑${VERSION}‑x64‑allusers.msi](https://github.com/plaintool/ollamacontrol/releases/download/${TAG}/ollamacontrol-${VERSION}-x64-allusers.msi)<br>[ollamacontrol‑${VERSION}‑x86‑allusers.msi](https://github.com/plaintool/ollamacontrol/releases/download/${TAG}/ollamacontrol-${VERSION}-x86-allusers.msi) |
-          | **Portable version** — saves its settings to **form_settings.json** if it is near the executable; otherwise, in the user directory | [ollamacontrol‑${VERSION}‑x86‑x64‑portable.zip](https://github.com/plaintool/ollamacontrol/releases/download/${TAG}/ollamacontrol-${VERSION}-x86-x64-portable.zip) |
+          | **Portable version** — saves its settings to **form_settings.json** if it is near the executable; otherwise, in the user directory | [ollamacontrol‑${VERSION}‑x64‑portable.zip](https://github.com/plaintool/ollamacontrol/releases/download/${TAG}/ollamacontrol-${VERSION}-x64-portable.zip)<br>[ollamacontrol‑${VERSION}‑x86‑portable.zip](https://github.com/plaintool/ollamacontrol/releases/download/${TAG}/ollamacontrol-${VERSION}-x86-portable.zip) |
 
           > **Note:** Windows XP supports installation **only via MSI installers**. The EXE installer is **not compatible** with Windows XP.
 

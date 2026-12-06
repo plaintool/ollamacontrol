@@ -80,7 +80,7 @@ Several installer options are available on the releases page:
 |-------------|-------|
 | **User installer (MSI)** — installs the application **for the current user** | `ollamacontrol-x64.msi`<br>`ollamacontrol-x86.msi` |
 | **System installer (MSI)** — installs the application **for all users on the system** | `ollamacontrol-x64-allusers.msi`<br>`ollamacontrol-x86-allusers.msi` |
-| **Portable version** — saves its settings to `form_settings.json` if it is near the executable; otherwise, in the user directory | `ollamacontrol-x86-x64-portable.zip` |
+| **Portable version** — saves its settings to `form_settings.json` if it is near the executable; otherwise, in the user directory | `ollamacontrol-x64-portable.zip`<br>`ollamacontrol-x86-portable.zip` |
 
 Download the installer from the [releases page](https://github.com/plaintool/ollamacontrol/releases), run it, and follow the on-screen instructions. After installation, you can launch OllamaControl from the Start menu or from the desktop shortcut.
 
@@ -131,6 +131,29 @@ If there are missing dependencies, fix them by running:
 ```bash
 sudo dnf install -y gtk2
 ```
+
+### Enable System Tray on Fedora (GNOME)
+
+1. Install the AppIndicator extension:
+
+   ```bash
+   sudo dnf install gnome-shell-extension-appindicator
+   ```
+
+2. Log out and log back in to restart the GNOME session.
+3. Enable the extension:
+
+   ```bash
+   gnome-extensions enable appindicatorsupport@rgcjonas.gmail.com
+   ```
+
+4. Verify that the extension is enabled:
+
+   ```bash
+   gnome-extensions info appindicatorsupport@rgcjonas.gmail.com
+   ```
+
+The GNOME system tray is now enabled and supports AppIndicator/SNI icons.
 
 ## Donate 💖
 
