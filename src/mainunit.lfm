@@ -35,6 +35,7 @@ object FormOllamaControl: TFormOllamaControl
     OnError = OllamaManagerError
     OnConnecting = OllamaManagerConnecting
     OnConnected = OllamaManagerConnected
+    OnDisconnected = OllamaManagerDisconnected
     MonitorModelState = True
     OnModelsRefreshed = OllamaManagerModelsRefreshed
     OnModelStart = OllamaManagerModelStart

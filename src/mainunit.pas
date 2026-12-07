@@ -42,6 +42,7 @@ type
     procedure AExitExecute(Sender: TObject);
     procedure OllamaManagerConnected(Sender: TObject);
     procedure OllamaManagerConnecting(Sender: TObject);
+    procedure OllamaManagerDisconnected(Sender: TObject);
     procedure OllamaManagerError(Sender: TObject; Kind: TOllamaErrorKind; const ModelName: string; const ErrorMsg: string);
     procedure OllamaManagerModelsRefreshed(Sender: TObject; const OldModels, NewModels: TStringList);
     procedure OllamaManagerModelStart(Sender: TObject; const ModelName: string; External: boolean; Success: boolean;
@@ -51,6 +52,7 @@ type
     procedure OllamaManagerModelUpdated(Sender: TObject; const ModelName: string; UpdateResult: TOllamaModelUpdateResult);
     procedure TrayIconMouseUp(Sender: TObject; Button: TMouseButton; Shift: TShiftState; X, Y: integer);
   private
+    procedure UpdateTrayHint;
     procedure ShowBalloonHint(const AMessage: string);
   public
   end;
@@ -111,12 +113,17 @@ end;
 
 procedure TFormOllamaControl.OllamaManagerConnected(Sender: TObject);
 begin
-  TrayIcon.Hint := 'Connected';
+  UpdateTrayHint;
 end;
 
 procedure TFormOllamaControl.OllamaManagerConnecting(Sender: TObject);
 begin
-  TrayIcon.Hint := 'Connecting...';
+  UpdateTrayHint;
+end;
+
+procedure TFormOllamaControl.OllamaManagerDisconnected(Sender: TObject);
+begin
+  UpdateTrayHint;
 end;
 
 procedure TFormOllamaControl.OllamaManagerError(Sender: TObject; Kind: TOllamaErrorKind; const ModelName: string; const ErrorMsg: string);
@@ -189,6 +196,31 @@ begin
   begin
     SetForegroundWindow(Handle);
     PopupTray.PopUp;
+  end;
+end;
+
+procedure TFormOllamaControl.UpdateTrayHint;
+var
+  I: integer;
+begin
+  if not OllamaManager.IsConnected then
+  begin
+    if OllamaManager.IsConnecting then
+      TrayIcon.Hint := 'Connecting...'
+    else
+      TrayIcon.Hint := 'Disconnected';
+    Exit;
+  end;
+
+  TrayIcon.Hint := 'Connected';
+
+  // Append running model names
+  if OllamaManager.RunningModels.Count > 0 then
+  begin
+    TrayIcon.Hint := TrayIcon.Hint + LineEnding + 'Running Models:';
+
+    for I := 0 to OllamaManager.RunningModels.Count - 1 do
+      TrayIcon.Hint := TrayIcon.Hint + LineEnding + OllamaManager.RunningModels[I];
   end;
 end;
 
