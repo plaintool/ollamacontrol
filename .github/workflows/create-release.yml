@@ -80,14 +80,6 @@ jobs:
               }
           output: CHANGELOG.md
 
-      - name: Add localization PRs to changelog
-        if: steps.check_tags.outputs.HAS_TAGS == 'true'
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          CURRENT_TAG: ${{ inputs.tag_name || github.event.inputs.tag_name }}
-        run: |         
-          python3 .github/scripts/add_localization_prs.py
-
       - name: Create placeholder changelog when not enough tags
         if: steps.check_tags.outputs.HAS_TAGS == 'false'
         run: |
