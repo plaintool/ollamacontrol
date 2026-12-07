@@ -19,17 +19,18 @@ uses
   jsonparser,
   OSUtils,
   Consts,
-  OllamaManager;
+  OllamaManager,
+  MainUnit;
 
 // Saves BaseURL, ConnectionTimeout, RequestTimeout and PullTimeout of the
 // OllamaManager component found on the given form to a JSON settings file.
 // Returns False if the component is missing or the file cannot be written.
-function SaveOllamaSettings(Form: TForm): boolean;
+function SaveOllamaSettings(Form: TFormOllamaControl): boolean;
 
 // Loads the same properties from the JSON settings file into the OllamaManager
 // component of the given form. FirstRun is True when the file does not exist
 // yet, in which case the component keeps its constructor defaults.
-function LoadOllamaSettings(Form: TForm; out FirstRun: boolean): boolean;
+function LoadOllamaSettings(Form: TFormOllamaControl; out FirstRun: boolean): boolean;
 
 implementation
 
@@ -48,7 +49,7 @@ begin
   Result := Form.FindComponent(OLLAMA_COMPONENT_NAME) as TCustomOllamaManager;
 end;
 
-function SaveOllamaSettings(Form: TForm): boolean;
+function SaveOllamaSettings(Form: TFormOllamaControl): boolean;
 var
   Mgr: TCustomOllamaManager;
   JSONObj: TJSONObject;
@@ -70,6 +71,7 @@ begin
     JSONObj.Add('PullTimeout', Mgr.PullTimeout);
     JSONObj.Add('KeepAlive', Mgr.KeepAlive);
     JSONObj.Add('Active', Mgr.Active);
+    JSONObj.Add('Autostart', Form.AAutostart.Checked);
 
     GroupsArray := TJSONArray.Create;
     for I := 0 to Mgr.Groups.Count - 1 do
@@ -100,7 +102,7 @@ begin
   end;
 end;
 
-function LoadOllamaSettings(Form: TForm; out FirstRun: boolean): boolean;
+function LoadOllamaSettings(Form: TFormOllamaControl; out FirstRun: boolean): boolean;
 var
   Mgr: TCustomOllamaManager;
   JSONData: TJSONData;
@@ -161,6 +163,9 @@ begin
       // Active is restored last so the final state matches what the user left
       if JSONObj.FindPath('Active') <> nil then
         Mgr.Active := JSONObj.FindPath('Active').AsBoolean;
+
+      if JSONObj.FindPath('Autostart') <> nil then
+        Form.AAutostart.Checked := JSONObj.FindPath('Autostart').AsBoolean;
 
       if JSONObj.FindPath('Groups') is TJSONArray then
       begin

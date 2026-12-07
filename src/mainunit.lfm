@@ -12,6 +12,10 @@ object FormOllamaControl: TFormOllamaControl
     Top = 104
     object MenuItem1: TMenuItem
       Caption = 'Help'
+      object MenuItem5: TMenuItem
+        Action = AAutostart
+        AutoCheck = True
+      end
       object MenuItem4: TMenuItem
         Action = ACheckUpdates
       end
@@ -7440,6 +7444,14 @@ object FormOllamaControl: TFormOllamaControl
   object ActionList: TActionList
     Left = 48
     Top = 32
+    object AAutostart: TAction
+      Category = 'Help'
+      AutoCheck = True
+      Caption = 'Autostart'
+      Checked = True
+      DisableIfNoHandler = False
+      OnExecute = AAutostartExecute
+    end
     object ACheckUpdates: TAction
       Category = 'Help'
       Caption = 'Check Updates...'

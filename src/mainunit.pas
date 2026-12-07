@@ -21,6 +21,7 @@ type
   TFormOllamaControl = class(TForm)
     AAbout: TAction;
     ACheckUpdates: TAction;
+    AAutostart: TAction;
     ADonate: TAction;
     AExit: TAction;
     ActionList: TActionList;
@@ -30,10 +31,12 @@ type
     MenuItem2: TMenuItem;
     MenuItem3: TMenuItem;
     MenuItem4: TMenuItem;
+    MenuItem5: TMenuItem;
     OllamaManager: TOllamaManager;
     PopupTray: TPopupMenu;
     Separator1: TMenuItem;
     TrayIcon: TTrayIcon;
+    procedure AAutostartExecute(Sender: TObject);
     procedure ACheckUpdatesExecute(Sender: TObject);
     procedure FormCreate(Sender: TObject);
     procedure FormDestroy(Sender: TObject);
@@ -80,8 +83,7 @@ begin
   OllamaManager.InfoGridLineColor := TDarkUtils.ThemeColor(clLine, clLineDark);
   OllamaManager.InfoAlternateColor := TDarkUtils.ThemeColor(clLightGray, clLightGrayDark);
 
-  // Normalize install path
-  TOS.RegAutoStart(True, 'OllamaControl', '');
+  AAutostartExecute(Self);
 end;
 
 procedure TFormOllamaControl.ACheckUpdatesExecute(Sender: TObject);
@@ -89,6 +91,12 @@ var
   LatestVersion: string;
 begin
   CheckGithubLatestVersion(LatestVersion, REPO, APP_NAME);
+end;
+
+procedure TFormOllamaControl.AAutostartExecute(Sender: TObject);
+begin
+  // Normalize install path
+  TOS.RegAutoStart(AAutostart.Checked, 'OllamaControl', '');
 end;
 
 procedure TFormOllamaControl.FormDestroy(Sender: TObject);
