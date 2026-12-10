@@ -26,3 +26,7 @@
 	path = libs/darkmode
 	url = https://github.com/plainlib/darkmode.git
 	branch = main
+[submodule "libs/netkit"]
+	path = libs/netkit
+	url = https://github.com/plainlib/netkit.git
+	branch = main

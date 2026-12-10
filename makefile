@@ -16,6 +16,7 @@ DEP_LPKS = \
     libs/darkmode/darkmode.lpk \
     libs/helpers/helpers.lpk \
     libs/toolkit/toolkit.lpk \
+    libs/netkit/netkit.lpk \
     libs/designkit/designkit.lpk \
     libs/ollamakit/ollamakit.lpk
 

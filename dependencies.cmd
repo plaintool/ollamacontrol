@@ -154,6 +154,9 @@ call :BuildComponent Helpers helpers main helpers.lpk "" %DO_PULL% %DO_BUILD%
 :: Build Toolkit
 call :BuildComponent Toolkit toolkit main toolkit.lpk "" %DO_PULL% %DO_BUILD%
 
+:: Build Netkit
+call :BuildComponent Netkit netkit main netkit.lpk "" %DO_PULL% %DO_BUILD%
+
 :: Build DesignKit
 call :BuildComponent DesignKit designkit main designkit.lpk "" %DO_PULL% %DO_BUILD%
 
