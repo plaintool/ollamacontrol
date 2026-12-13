@@ -7575,4 +7575,9 @@ object FormOllamaControl: TFormOllamaControl
     Left = 50
     Top = 184
   end
+  object ApplicationProperties: TApplicationProperties
+    OnQueryEndSession = ApplicationPropertiesQueryEndSession
+    Left = 176
+    Top = 184
+  end
 end

@@ -41,6 +41,7 @@ type
     AExit: TAction;
     ActionList: TActionList;
     AppDialogs: TAppDialogs;
+    ApplicationProperties: TApplicationProperties;
     MenuExit: TMenuItem;
     MenuItem1: TMenuItem;
     MenuItem2: TMenuItem;
@@ -51,6 +52,7 @@ type
     PopupTray: TPopupMenu;
     Separator1: TMenuItem;
     TrayIcon: TTrayIcon;
+    procedure ApplicationPropertiesQueryEndSession(var Cancel: boolean);
     procedure FormCreate(Sender: TObject);
     procedure FormDestroy(Sender: TObject);
     procedure AAutostartExecute(Sender: TObject);
@@ -106,6 +108,11 @@ begin
     // Show tray icon after all components have been initialized.
     TrayIcon.Visible := True;
   end;
+end;
+
+procedure TFormOllamaControl.ApplicationPropertiesQueryEndSession(var Cancel: boolean);
+begin
+  SaveOllamaSettings(Self);
 end;
 
 procedure TFormOllamaControl.FormDestroy(Sender: TObject);
