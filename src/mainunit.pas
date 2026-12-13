@@ -11,8 +11,23 @@ unit MainUnit;
 interface
 
 uses
-  Classes, SysUtils, Forms, Controls, Graphics, Dialogs, Menus, ExtCtrls,
-  ActnList, LCLIntf, AppDialogs, OllamaManager, OllamaUtils, CheckUpdates;
+  Classes,
+  SysUtils,
+  Forms,
+  Controls,
+  Graphics,
+  Dialogs,
+  Menus,
+  ExtCtrls,
+  {$IFDEF UNIX}
+  Process,
+  {$ENDIF}
+  ActnList,
+  LCLIntf,
+  AppDialogs,
+  OllamaManager,
+  OllamaUtils,
+  CheckUpdates;
 
 type
 
@@ -36,10 +51,10 @@ type
     PopupTray: TPopupMenu;
     Separator1: TMenuItem;
     TrayIcon: TTrayIcon;
-    procedure AAutostartExecute(Sender: TObject);
-    procedure ACheckUpdatesExecute(Sender: TObject);
     procedure FormCreate(Sender: TObject);
     procedure FormDestroy(Sender: TObject);
+    procedure AAutostartExecute(Sender: TObject);
+    procedure ACheckUpdatesExecute(Sender: TObject);
     procedure AAboutExecute(Sender: TObject);
     procedure ADonateExecute(Sender: TObject);
     procedure AExitExecute(Sender: TObject);
@@ -53,10 +68,12 @@ type
     procedure OllamaManagerModelStop(Sender: TObject; const ModelName: string; External: boolean;
       Success: boolean; const ErrorMsg: string);
     procedure OllamaManagerModelUpdated(Sender: TObject; const ModelName: string; UpdateResult: TOllamaModelUpdateResult);
+    procedure TrayIconMouseDown(Sender: TObject; Button: TMouseButton; Shift: TShiftState; X, Y: integer);
     procedure TrayIconMouseUp(Sender: TObject; Button: TMouseButton; Shift: TShiftState; X, Y: integer);
   private
     procedure UpdateTrayHint;
     procedure ShowBalloonHint(const AMessage: string);
+    function IsGNOMEOverviewActive: boolean;
   public
   end;
 
@@ -76,14 +93,24 @@ procedure TFormOllamaControl.FormCreate(Sender: TObject);
 var
   FirstRun: boolean;
 begin
-  // Restore BaseURL, timeouts and the last connection state; on first run
-  // the component keeps its constructor defaults and FirstRun is set to True
-  LoadOllamaSettings(Self, FirstRun);
+  try
+    // Restore BaseURL, timeouts and the last connection state; on first run
+    // the component keeps its constructor defaults and FirstRun is set to True
+    LoadOllamaSettings(Self, FirstRun);
 
-  OllamaManager.InfoGridLineColor := TDarkUtils.ThemeColor(clLine, clLineDark);
-  OllamaManager.InfoAlternateColor := TDarkUtils.ThemeColor(clLightGray, clLightGrayDark);
+    OllamaManager.InfoGridLineColor := TDarkUtils.ThemeColor(clLine, clLineDark);
+    OllamaManager.InfoAlternateColor := TDarkUtils.ThemeColor(clLightGray, clLightGrayDark);
 
-  AAutostartExecute(Self);
+    AAutostartExecute(Self);
+  finally
+    // Show tray icon after all components have been initialized.
+    TrayIcon.Visible := True;
+  end;
+end;
+
+procedure TFormOllamaControl.FormDestroy(Sender: TObject);
+begin
+  SaveOllamaSettings(Self);
 end;
 
 procedure TFormOllamaControl.ACheckUpdatesExecute(Sender: TObject);
@@ -97,11 +124,6 @@ procedure TFormOllamaControl.AAutostartExecute(Sender: TObject);
 begin
   // Normalize install path
   TOS.RegAutoStart(AAutostart.Checked, 'OllamaControl', '');
-end;
-
-procedure TFormOllamaControl.FormDestroy(Sender: TObject);
-begin
-  SaveOllamaSettings(Self);
 end;
 
 procedure TFormOllamaControl.ADonateExecute(Sender: TObject);
@@ -194,42 +216,57 @@ begin
   end;
 end;
 
+procedure TFormOllamaControl.TrayIconMouseDown(Sender: TObject; Button: TMouseButton; Shift: TShiftState; X, Y: integer);
+begin
+  if IsGNOMEOverviewActive then
+    TrayIcon.PopUpMenu := nil
+  else
+    TrayIcon.PopUpMenu := PopupTray;
+end;
+
 procedure TFormOllamaControl.TrayIconMouseUp(Sender: TObject; Button: TMouseButton; Shift: TShiftState; X, Y: integer);
 begin
-  // Single entry point for both left and right clicks on the tray icon.
-  // Showing the menu manually is safe because TrayIcon.PopupMenu is nil,
-  // so LCL does not pop it up on its own in addition. SetForegroundWindow
-  // is the standard trick that makes the menu dismiss on an outside click.
-  if Button in [mbLeft, mbRight] then
+  // Open the menu manually only on left click.
+  if Button = mbLeft then
   begin
+    {$IFDEF WINDOWS}
     SetForegroundWindow(Handle);
-    PopupTray.PopUp;
+    {$ENDIF}
+    if Assigned(TrayIcon.PopUpMenu) then
+      TrayIcon.PopUpMenu.PopUp;
   end;
 end;
 
 procedure TFormOllamaControl.UpdateTrayHint;
 var
   I: integer;
+  HintText: string;
 begin
+  if not Assigned(TrayIcon) then
+    Exit;
+
   if not OllamaManager.IsConnected then
   begin
     if OllamaManager.IsConnecting then
-      TrayIcon.Hint := 'Connecting...'
+      HintText := 'Connecting...'
     else
-      TrayIcon.Hint := 'Disconnected';
-    Exit;
-  end;
-
-  TrayIcon.Hint := 'Connected';
-
-  // Append running model names
-  if OllamaManager.RunningModels.Count > 0 then
+      HintText := 'Disconnected';
+  end
+  else
   begin
-    TrayIcon.Hint := TrayIcon.Hint + LineEnding + 'Running Models:';
+    HintText := 'Connected';
 
-    for I := 0 to OllamaManager.RunningModels.Count - 1 do
-      TrayIcon.Hint := TrayIcon.Hint + LineEnding + OllamaManager.RunningModels[I];
+    // Append running model names
+    if OllamaManager.RunningModels.Count > 0 then
+    begin
+      HintText := HintText + LineEnding + 'Running Models:';
+
+      for I := 0 to OllamaManager.RunningModels.Count - 1 do
+        HintText := HintText + LineEnding + OllamaManager.RunningModels[I];
+    end;
   end;
+
+  TrayIcon.Hint := HintText;
 end;
 
 procedure TFormOllamaControl.ShowBalloonHint(const AMessage: string);
@@ -237,6 +274,49 @@ begin
   TrayIcon.BalloonHint := AMessage;
   TrayIcon.Hint := AMessage;
   TrayIcon.ShowBalloonHint;
+end;
+
+function TFormOllamaControl.IsGNOMEOverviewActive: boolean;
+  {$IFDEF UNIX}
+var
+  Process: TProcess;
+  OutputList: TStringList;
+  OutputText: string;
+  {$ENDIF}
+begin
+  Result := False; // Default: assume overview is not active
+
+  {$IFDEF UNIX}
+  Process := TProcess.Create(nil);
+  OutputList := TStringList.Create;
+  try
+    // Build the dbus-send command to query the OverviewActive property
+    // from the GNOME Shell D-Bus interface.
+    Process.Executable := 'dbus-send';
+    Process.Parameters.Add('--print-reply=literal'); // Simplify output
+    Process.Parameters.Add('--session');
+    Process.Parameters.Add('--dest=org.gnome.Shell');
+    Process.Parameters.Add('--type=method_call');
+    Process.Parameters.Add('/org/gnome/Shell');
+    Process.Parameters.Add('org.freedesktop.DBus.Properties.Get');
+    Process.Parameters.Add('string:org.gnome.Shell');
+    Process.Parameters.Add('string:OverviewActive');
+
+    Process.Options := [poUsePipes, poWaitOnExit, poNoConsole];
+    Process.Execute;
+
+    // Read the command output
+    OutputList.LoadFromStream(Process.Output);
+    OutputText := Trim(OutputList.Text);
+
+    // If the output contains the word "true", the overview is active.
+    // Example output: "variant       boolean true" or "variant       boolean false"
+    Result := Pos('true', LowerCase(OutputText)) > 0;
+  finally
+    OutputList.Free;
+    Process.Free;
+  end;
+  {$ENDIF}
 end;
 
 end.

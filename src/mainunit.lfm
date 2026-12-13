@@ -50,6 +50,7 @@ object FormOllamaControl: TFormOllamaControl
   end
   object TrayIcon: TTrayIcon
     BalloonTitle = 'Ollama Control'
+    PopUpMenu = PopupTray
     Icon.Data = {
       DC9A030000000100090000000000010008002824010096000000000000000100
       2000E6520000BE240100808000000100200028080100A4770100606000000100
@@ -7436,7 +7437,7 @@ object FormOllamaControl: TFormOllamaControl
       8001000080010000C0030000C0030000E0070000E0070000E1870000E3C70000
     }
     Hint = 'Ollama Control'
-    Visible = True
+    OnMouseDown = TrayIconMouseDown
     OnMouseUp = TrayIconMouseUp
     Left = 176
     Top = 32
