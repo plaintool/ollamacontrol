@@ -70,6 +70,7 @@ type
     procedure OllamaManagerModelStop(Sender: TObject; const ModelName: string; External: boolean;
       Success: boolean; const ErrorMsg: string);
     procedure OllamaManagerModelUpdated(Sender: TObject; const ModelName: string; UpdateResult: TOllamaModelUpdateResult);
+    procedure OllamaManagerSettingsChanged(Sender: TObject);
     procedure TrayIconMouseDown(Sender: TObject; Button: TMouseButton; Shift: TShiftState; X, Y: integer);
     procedure TrayIconMouseUp(Sender: TObject; Button: TMouseButton; Shift: TShiftState; X, Y: integer);
   private
@@ -221,6 +222,11 @@ begin
     murUnknown:
       ShowBalloonHint(Format(rsModelUpdateUnknown, [ModelName]));
   end;
+end;
+
+procedure TFormOllamaControl.OllamaManagerSettingsChanged(Sender: TObject);
+begin
+  SaveOllamaSettings(Self);
 end;
 
 procedure TFormOllamaControl.TrayIconMouseDown(Sender: TObject; Button: TMouseButton; Shift: TShiftState; X, Y: integer);
