@@ -22,8 +22,9 @@ uses
   opensslsockets,
   MainUnit
   {$IFDEF WINDOWS}
-  ,uDarkStyle
-  ,uWin32WidgetSetDark
+  ,
+  uDarkStyle,
+  uWin32WidgetSetDark
   {$ENDIF}
   ;
 
