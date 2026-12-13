@@ -36,6 +36,7 @@ object FormOllamaControl: TFormOllamaControl
   object OllamaManager: TOllamaManager
     BaseURL = 'http://localhost:11434'
     PopupMenu = PopupTray
+    Active = False
     OnError = OllamaManagerError
     OnConnecting = OllamaManagerConnecting
     OnConnected = OllamaManagerConnected
