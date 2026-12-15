@@ -54,7 +54,7 @@ var
   Mgr: TCustomOllamaManager;
   JSONObj: TJSONObject;
   FileName: string;
-  GroupsArray, FavoritesArray, PullsArray: TJSONArray;
+  GroupsArray, FavoritesArray, PullsArray, PullHistoryArray: TJSONArray;
   I: integer;
 begin
   Result := False;
@@ -82,6 +82,11 @@ begin
     for I := 0 to Mgr.Favorites.Count - 1 do
       FavoritesArray.Add(Mgr.Favorites[I]);
     JSONObj.Add('Favorites', FavoritesArray);
+
+    PullHistoryArray := TJSONArray.Create;
+    for I := 0 to Mgr.PullHistory.Count - 1 do
+      PullHistoryArray.Add(Mgr.PullHistory[I]);
+    JSONObj.Add('PullHistory', PullHistoryArray);
 
     PullsArray := TJSONArray.Create;
     for I := 0 to Mgr.PendingPulls.Count - 1 do
@@ -186,6 +191,14 @@ begin
         Mgr.Favorites.Clear;
         for I := 0 to TJSONArray(JSONObj.FindPath('Favorites')).Count - 1 do
           Mgr.Favorites.Add(TJSONArray(JSONObj.FindPath('Favorites')).Strings[I]);
+      end;
+
+      // Restore pull history
+      if JSONObj.FindPath('PullHistory') is TJSONArray then
+      begin
+        Mgr.PullHistory.Clear;
+        for I := 0 to TJSONArray(JSONObj.FindPath('PullHistory')).Count - 1 do
+          Mgr.PullHistory.Add(TJSONArray(JSONObj.FindPath('PullHistory')).Strings[I]);
       end;
 
       // Restore pending pull operations
