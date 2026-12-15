@@ -54,7 +54,7 @@ var
   Mgr: TCustomOllamaManager;
   JSONObj: TJSONObject;
   FileName: string;
-  GroupsArray, FavoritesArray: TJSONArray;
+  GroupsArray, FavoritesArray, PullsArray: TJSONArray;
   I: integer;
 begin
   Result := False;
@@ -82,6 +82,12 @@ begin
     for I := 0 to Mgr.Favorites.Count - 1 do
       FavoritesArray.Add(Mgr.Favorites[I]);
     JSONObj.Add('Favorites', FavoritesArray);
+
+    PullsArray := TJSONArray.Create;
+    for I := 0 to Mgr.PendingPulls.Count - 1 do
+      PullsArray.Add(Mgr.PendingPulls[I]);
+    JSONObj.Add('PendingPulls', PullsArray);
+
     try
       ForceDirectories(ExtractFileDir(FileName));
 
@@ -110,6 +116,7 @@ var
   FileName: string;
   FileStream: TFileStream;
   FileContent: string;
+  PullsList: TStringList;
   I: integer;
 begin
   Result := False;
@@ -179,6 +186,20 @@ begin
         Mgr.Favorites.Clear;
         for I := 0 to TJSONArray(JSONObj.FindPath('Favorites')).Count - 1 do
           Mgr.Favorites.Add(TJSONArray(JSONObj.FindPath('Favorites')).Strings[I]);
+      end;
+
+      // Restore pending pull operations
+      if JSONObj.FindPath('PendingPulls') is TJSONArray then
+      begin
+        PullsList := TStringList.Create;
+        try
+          for I := 0 to TJSONArray(JSONObj.FindPath('PendingPulls')).Count - 1 do
+            PullsList.Add(TJSONArray(JSONObj.FindPath('PendingPulls')).Strings[I]);
+
+          Mgr.PendingPulls := PullsList;
+        finally
+          PullsList.Free;
+        end;
       end;
     finally
       JSONData.Free;
