@@ -74,6 +74,7 @@ type
     procedure TrayIconMouseDown(Sender: TObject; Button: TMouseButton; Shift: TShiftState; X, Y: integer);
     procedure TrayIconMouseUp(Sender: TObject; Button: TMouseButton; Shift: TShiftState; X, Y: integer);
   private
+    FLoadingSettings: boolean;
     procedure UpdateTrayHint;
     procedure ShowBalloonHint(const AMessage: string);
     function IsGNOMEOverviewActive: boolean;
@@ -97,9 +98,15 @@ var
   FirstRun: boolean;
 begin
   try
-    // Restore BaseURL, timeouts and the last connection state; on first run
-    // the component keeps its constructor defaults and FirstRun is set to True
-    LoadOllamaSettings(Self, FirstRun);
+    // Prevent saving partially restored settings
+    FLoadingSettings := True;
+    try
+      // Restore BaseURL, timeouts and the last connection state; on first run
+      // the component keeps its constructor defaults and FirstRun is set to True
+      LoadOllamaSettings(Self, FirstRun);
+    finally
+      FLoadingSettings := False;
+    end;
 
     OllamaManager.InfoGridLineColor := TDarkUtils.ThemeColor(clLine, clLineDark);
     OllamaManager.InfoAlternateColor := TDarkUtils.ThemeColor(clLightGray, clLightGrayDark);
@@ -226,6 +233,9 @@ end;
 
 procedure TFormOllamaControl.OllamaManagerSettingsChanged(Sender: TObject);
 begin
+  if FLoadingSettings then
+    Exit;
+
   SaveOllamaSettings(Self);
 end;
 
