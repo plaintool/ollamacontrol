@@ -54,7 +54,7 @@ var
   Mgr: TCustomOllamaManager;
   JSONObj: TJSONObject;
   FileName: string;
-  GroupsArray, FavoritesArray, PullsArray, PullHistoryArray: TJSONArray;
+  GroupsArray, FavoritesArray, PullsArray, PullHistoryArray, TestResultsArray: TJSONArray;
   I: integer;
 begin
   Result := False;
@@ -87,6 +87,11 @@ begin
     for I := 0 to Mgr.PullHistory.Count - 1 do
       PullHistoryArray.Add(Mgr.PullHistory[I]);
     JSONObj.Add('PullHistory', PullHistoryArray);
+
+    TestResultsArray := TJSONArray.Create;
+    for I := 0 to Mgr.TestResults.Count - 1 do
+      TestResultsArray.Add(Mgr.TestResults[I]);
+    JSONObj.Add('TestResults', TestResultsArray);
 
     PullsArray := TJSONArray.Create;
     for I := 0 to Mgr.PendingPulls.Count - 1 do
@@ -199,6 +204,14 @@ begin
         Mgr.PullHistory.Clear;
         for I := 0 to TJSONArray(JSONObj.FindPath('PullHistory')).Count - 1 do
           Mgr.PullHistory.Add(TJSONArray(JSONObj.FindPath('PullHistory')).Strings[I]);
+      end;
+
+      // Restore model test results
+      if JSONObj.FindPath('TestResults') is TJSONArray then
+      begin
+        Mgr.TestResults.Clear;
+        for I := 0 to TJSONArray(JSONObj.FindPath('TestResults')).Count - 1 do
+          Mgr.TestResults.Add(TJSONArray(JSONObj.FindPath('TestResults')).Strings[I]);
       end;
 
       // Restore pending pull operations
