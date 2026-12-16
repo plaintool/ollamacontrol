@@ -54,7 +54,7 @@ var
   Mgr: TCustomOllamaManager;
   JSONObj: TJSONObject;
   FileName: string;
-  GroupsArray, FavoritesArray, PullsArray, PullHistoryArray, TestResultsArray: TJSONArray;
+  GroupsArray, FavoritesArray, ModelAliasesArray, PullsArray, PullHistoryArray, TestResultsArray: TJSONArray;
   I: integer;
 begin
   Result := False;
@@ -82,6 +82,11 @@ begin
     for I := 0 to Mgr.Favorites.Count - 1 do
       FavoritesArray.Add(Mgr.Favorites[I]);
     JSONObj.Add('Favorites', FavoritesArray);
+
+    ModelAliasesArray := TJSONArray.Create;
+    for I := 0 to Mgr.ModelAliases.Count - 1 do
+      ModelAliasesArray.Add(Mgr.ModelAliases[I]);
+    JSONObj.Add('ModelAliases', ModelAliasesArray);
 
     PullHistoryArray := TJSONArray.Create;
     for I := 0 to Mgr.PullHistory.Count - 1 do
@@ -196,6 +201,14 @@ begin
         Mgr.Favorites.Clear;
         for I := 0 to TJSONArray(JSONObj.FindPath('Favorites')).Count - 1 do
           Mgr.Favorites.Add(TJSONArray(JSONObj.FindPath('Favorites')).Strings[I]);
+      end;
+
+      // Restore model aliases
+      if JSONObj.FindPath('ModelAliases') is TJSONArray then
+      begin
+        Mgr.ModelAliases.Clear;
+        for I := 0 to TJSONArray(JSONObj.FindPath('ModelAliases')).Count - 1 do
+          Mgr.ModelAliases.Add(TJSONArray(JSONObj.FindPath('ModelAliases')).Strings[I]);
       end;
 
       // Restore pull history
