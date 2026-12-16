@@ -46,6 +46,7 @@ object FormOllamaControl: TFormOllamaControl
     OnModelStart = OllamaManagerModelStart
     OnModelStop = OllamaManagerModelStop
     OnModelUpdated = OllamaManagerModelUpdated
+    OnModelTesting = OllamaManagerModelTesting
     OnSettingsChanged = OllamaManagerSettingsChanged
     Left = 176
     Top = 104
